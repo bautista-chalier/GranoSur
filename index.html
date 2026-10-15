@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Grano Sur: café de especialidad tostado en Buenos Aires.">
+  <title>Grano Sur | Café de especialidad</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <header class="header">
+    <a class="logo" href="#inicio">Grano Sur</a>
+
+    <nav class="nav" aria-label="Navegación principal">
+      <ul class="nav__lista">
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#productos">Productos</a></li>
+        <li><a href="#resenas">Reseñas</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+
+    <section id="inicio" class="hero">
+      <h1>Café de especialidad, tostado en Buenos Aires</h1>
+      <p>Granos seleccionados, tostados en tandas chicas y listos para tu mañana. Empecé este proyecto para practicar HTML y CSS y me quedó medio cafetero.</p>
+      <a class="boton" href="#productos">Ver productos</a>
+    </section>
+
+    <section id="productos" class="seccion">
+      <h2>Nuestros productos</h2>
+      <p class="seccion__sub">Tres cafés para arrancar. Elegí el que más se parezca a tu mañana.</p>
+
+      <div class="cards">
+        <article class="card">
+          <div class="card__img card__img--1" role="img" aria-label="Bolsa de café">☕</div>
+          <h3>Blend Casero</h3>
+          <p>Cuerpo medio, notas a chocolate y caramelo. Ideal para cafetera de filtro.</p>
+          <span class="card__precio">$8.500 / 250 g</span>
+        </article>
+
+        <article class="card">
+          <div class="card__img card__img--2" role="img" aria-label="Granos de café">🫘</div>
+          <h3>Etiopía Natural</h3>
+          <p>Frutado y floral, con un toque de arándano. Para los que quieren probar algo distinto.</p>
+          <span class="card__precio">$11.200 / 250 g</span>
+        </article>
+
+        <article class="card">
+          <div class="card__img card__img--3" role="img" aria-label="Taza de café">🥛</div>
+          <h3>Colombia Intenso</h3>
+          <p>Tostado más oscuro, bien cremoso. Funciona de diez para espresso y con leche.</p>
+          <span class="card__precio">$9.800 / 250 g</span>
+        </article>
+      </div>
+    </section>
+
+    <section id="resenas" class="seccion seccion--alt">
+      <h2>Reseñas</h2>
+      <p class="seccion__sub">Lo que dicen quienes ya lo probaron.</p>
+
+      <div class="resenas">
+        <blockquote class="resena resena--grande">
+          <p>"El Etiopía me cambió la forma de tomar café. Llegó fresquísimo y se nota la diferencia."</p>
+          <footer>Camila, Palermo</footer>
+        </blockquote>
+        <blockquote class="resena">
+          <p>"El Blend Casero es mi café de todos los días."</p>
+          <footer>Martín, Caballito</footer>
+        </blockquote>
+        <blockquote class="resena">
+          <p>"Buen precio y llegó rápido. Repito seguro."</p>
+          <footer>Lucía, Rosario</footer>
+        </blockquote>
+        <blockquote class="resena">
+          <p>"Con leche queda espectacular, el Colombia es un golazo."</p>
+          <footer>Nacho, Villa Urquiza</footer>
+        </blockquote>
+        <blockquote class="resena">
+          <p>"Se nota que lo hacen con ganas."</p>
+          <footer>Sofi, Belgrano</footer>
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="contacto" class="seccion">
+      <h2>Contacto</h2>
+      <p class="seccion__sub">¿Dudas o querés hacer un pedido? Escribinos y te respondemos por mail.</p>
+
+      <div class="contacto">
+        <form class="form" action="https://formspree.io/f/xvkzdred" method="POST">
+          <label for="nombre">Nombre</label>
+          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+
+          <label for="email">Correo electrónico</label>
+          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+
+          <label for="mensaje">Mensaje</label>
+          <textarea id="mensaje" name="mensaje" rows="5" placeholder="Contanos qué necesitás" required></textarea>
+
+          <button type="submit" class="boton">Enviar mensaje</button>
+        </form>
+
+        <div class="mapa">
+          <iframe
+            title="Mapa de ubicación"
+            src="https://www.google.com/maps?q=Palermo,Buenos+Aires&output=embed"
+            loading="lazy"
+            allowfullscreen
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Grano Sur · Proyecto para Talento Tech · Hecho por Bauti</p>
+  </footer>
+
+</body>
+</html>
