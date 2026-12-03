@@ -3,129 +3,129 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Grano Sur: café de especialidad tostado en Buenos Aires.">
-  <title>Grano Sur | Café de especialidad</title>
+  <title>Grano Sur | Almacén y despensa online</title>
+  <meta name="description" content="Grano Sur: tienda online de almacén y despensa. Mirá los productos, armá tu carrito y comprá fácil.">
+  <meta name="keywords" content="almacén, despensa, tienda online, café, Buenos Aires">
+  <meta name="author" content="Bautista Chalier">
+  <meta property="og:title" content="Grano Sur | Almacén y despensa online">
+  <meta property="og:description" content="Productos de almacén con carrito de compras. Proyecto final de Talento Tech.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>☕</text></svg>">
 
-  <!-- Google Fonts -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&family=DM+Sans:wght@400;500&display=swap" rel="stylesheet">
-
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <a class="skip-link" href="#main">Saltar al contenido</a>
 
   <header class="header">
-    <a class="logo" href="#inicio">Grano Sur</a>
+    <nav class="navbar navbar-expand-md navbar-dark" aria-label="Navegación principal">
+      <div class="container">
+        <a class="navbar-brand logo" href="#inicio">Grano Sur</a>
 
-    <nav class="nav" aria-label="Navegación principal">
-      <ul class="nav__lista">
-        <li><a href="#inicio">Inicio</a></li>
-        <li><a href="#productos">Productos</a></li>
-        <li><a href="#resenas">Reseñas</a></li>
-        <li><a href="#contacto">Contacto</a></li>
-      </ul>
+        <div class="d-flex align-items-center gap-2 order-md-last">
+          <button class="btn btn-warning" type="button" data-bs-toggle="offcanvas" data-bs-target="#carrito" aria-controls="carrito">
+            🛒 Carrito <span id="cart-count" class="badge text-bg-dark" aria-live="polite">0</span>
+          </button>
+          <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#menu" aria-controls="menu" aria-expanded="false" aria-label="Abrir menú">
+            <span class="navbar-toggler-icon"></span>
+          </button>
+        </div>
+
+        <div class="collapse navbar-collapse" id="menu">
+          <ul class="navbar-nav ms-auto">
+            <li class="nav-item"><a class="nav-link" href="#inicio">Inicio</a></li>
+            <li class="nav-item"><a class="nav-link" href="#productos">Productos</a></li>
+            <li class="nav-item"><a class="nav-link" href="#resenas">Reseñas</a></li>
+            <li class="nav-item"><a class="nav-link" href="#contacto">Contacto</a></li>
+          </ul>
+        </div>
+      </div>
     </nav>
   </header>
 
-  <main>
-
+  <main id="main">
     <section id="inicio" class="hero">
-      <h1>Café de especialidad, tostado en Buenos Aires</h1>
-      <p>Granos seleccionados, tostados en tandas chicas y listos para tu mañana. Empecé este proyecto para practicar HTML y CSS y me quedó medio cafetero.</p>
-      <a class="boton" href="#productos">Ver productos</a>
+      <h1>Todo para tu despensa, en un solo lugar</h1>
+      <p>Elegí tus productos, sumalos al carrito y listo. Este es mi proyecto final de Talento Tech.</p>
+      <a class="btn btn-warning btn-lg" href="#productos">Ver productos</a>
     </section>
 
-    <section id="productos" class="seccion">
-      <h2>Nuestros productos</h2>
-      <p class="seccion__sub">Tres cafés para arrancar. Elegí el que más se parezca a tu mañana.</p>
-
-      <div class="cards">
-        <article class="card">
-          <div class="card__img card__img--1" role="img" aria-label="Bolsa de café">☕</div>
-          <h3>Blend Casero</h3>
-          <p>Cuerpo medio, notas a chocolate y caramelo. Ideal para cafetera de filtro.</p>
-          <span class="card__precio">$8.500 / 250 g</span>
-        </article>
-
-        <article class="card">
-          <div class="card__img card__img--2" role="img" aria-label="Granos de café">🫘</div>
-          <h3>Etiopía Natural</h3>
-          <p>Frutado y floral, con un toque de arándano. Para los que quieren probar algo distinto.</p>
-          <span class="card__precio">$11.200 / 250 g</span>
-        </article>
-
-        <article class="card">
-          <div class="card__img card__img--3" role="img" aria-label="Taza de café">🥛</div>
-          <h3>Colombia Intenso</h3>
-          <p>Tostado más oscuro, bien cremoso. Funciona de diez para espresso y con leche.</p>
-          <span class="card__precio">$9.800 / 250 g</span>
-        </article>
+    <section id="productos" class="seccion" aria-labelledby="titulo-productos">
+      <h2 id="titulo-productos">Productos</h2>
+      <p class="seccion__sub">Los precios están en dólares (USD).</p>
+      <div id="productos-lista" class="cards" aria-live="polite">
+        <p>Cargando productos...</p>
       </div>
     </section>
 
-    <section id="resenas" class="seccion seccion--alt">
-      <h2>Reseñas</h2>
-      <p class="seccion__sub">Lo que dicen quienes ya lo probaron.</p>
-
+    <section id="resenas" class="seccion seccion--alt" aria-labelledby="titulo-resenas">
+      <h2 id="titulo-resenas">Reseñas</h2>
+      <p class="seccion__sub">Lo que dicen quienes ya compraron.</p>
       <div class="resenas">
         <blockquote class="resena resena--grande">
-          <p>"El Etiopía me cambió la forma de tomar café. Llegó fresquísimo y se nota la diferencia."</p>
+          <p>"Pedí un viernes y el lunes ya lo tenía. Todo fresco y bien empaquetado."</p>
           <footer>Camila, Palermo</footer>
         </blockquote>
-        <blockquote class="resena">
-          <p>"El Blend Casero es mi café de todos los días."</p>
-          <footer>Martín, Caballito</footer>
-        </blockquote>
-        <blockquote class="resena">
-          <p>"Buen precio y llegó rápido. Repito seguro."</p>
-          <footer>Lucía, Rosario</footer>
-        </blockquote>
-        <blockquote class="resena">
-          <p>"Con leche queda espectacular, el Colombia es un golazo."</p>
-          <footer>Nacho, Villa Urquiza</footer>
-        </blockquote>
-        <blockquote class="resena">
-          <p>"Se nota que lo hacen con ganas."</p>
-          <footer>Sofi, Belgrano</footer>
-        </blockquote>
+        <blockquote class="resena"><p>"El carrito es facilísimo de usar."</p><footer>Martín, Caballito</footer></blockquote>
+        <blockquote class="resena"><p>"Buenos precios, repito seguro."</p><footer>Lucía, Rosario</footer></blockquote>
+        <blockquote class="resena"><p>"Lo recomiendo, muy buena atención."</p><footer>Nacho, Villa Urquiza</footer></blockquote>
+        <blockquote class="resena"><p>"Se nota que lo hacen con ganas."</p><footer>Sofi, Belgrano</footer></blockquote>
       </div>
     </section>
 
-    <section id="contacto" class="seccion">
-      <h2>Contacto</h2>
-      <p class="seccion__sub">¿Dudas o querés hacer un pedido? Escribinos y te respondemos por mail.</p>
-
+    <section id="contacto" class="seccion" aria-labelledby="titulo-contacto">
+      <h2 id="titulo-contacto">Contacto</h2>
+      <p class="seccion__sub">Escribinos y te respondemos a la brevedad.</p>
       <div class="contacto">
-        <form class="form" action="https://formspree.io/f/xvkzdred" method="POST">
+        <form id="form-contacto" class="form" action="https://formspree.io/f/xvkzdred" method="POST" novalidate>
           <label for="nombre">Nombre</label>
-          <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required>
+          <input type="text" id="nombre" name="nombre" class="form-control" placeholder="Tu nombre" required>
+          <span class="error" id="error-nombre"></span>
 
           <label for="email">Correo electrónico</label>
-          <input type="email" id="email" name="email" placeholder="tucorreo@ejemplo.com" required>
+          <input type="email" id="email" name="email" class="form-control" placeholder="tucorreo@ejemplo.com" required>
+          <span class="error" id="error-email"></span>
 
           <label for="mensaje">Mensaje</label>
-          <textarea id="mensaje" name="mensaje" rows="5" placeholder="Contanos qué necesitás" required></textarea>
+          <textarea id="mensaje" name="mensaje" class="form-control" rows="5" placeholder="Contanos qué necesitás" required></textarea>
+          <span class="error" id="error-mensaje"></span>
 
-          <button type="submit" class="boton">Enviar mensaje</button>
+          <button type="submit" class="btn btn-warning mt-2 align-self-start">Enviar mensaje</button>
+          <p id="form-estado" role="status"></p>
         </form>
 
         <div class="mapa">
-          <iframe
-            title="Mapa de ubicación"
-            src="https://www.google.com/maps?q=Palermo,Buenos+Aires&output=embed"
-            loading="lazy"
-            allowfullscreen
-            referrerpolicy="no-referrer-when-downgrade"></iframe>
+          <iframe title="Mapa de ubicación en Palermo, Buenos Aires" src="https://www.google.com/maps?q=Palermo,Buenos+Aires&output=embed" loading="lazy" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
-
   </main>
 
+  <aside id="carrito" class="offcanvas offcanvas-end" tabindex="-1" aria-labelledby="carrito-titulo">
+    <div class="offcanvas-header">
+      <h2 id="carrito-titulo" class="offcanvas-title h4">Tu carrito</h2>
+      <button type="button" class="btn-close" data-bs-dismiss="offcanvas" aria-label="Cerrar carrito"></button>
+    </div>
+    <div class="offcanvas-body">
+      <ul id="carrito-items" class="list-unstyled"></ul>
+      <p class="total">Total: <strong id="carrito-total">US$ 0.00</strong></p>
+      <div class="d-flex gap-2">
+        <button id="btn-comprar" class="btn btn-warning" type="button">Finalizar compra</button>
+        <button id="btn-vaciar" class="btn btn-outline-secondary" type="button">Vaciar</button>
+      </div>
+      <p id="carrito-msg" role="status" class="mt-3"></p>
+    </div>
+  </aside>
+
   <footer class="footer">
-    <p>© 2026 Grano Sur · Proyecto para Talento Tech · Hecho por Bauti</p>
+    <p>© 2026 Grano Sur · Proyecto final Talento Tech · Hecho por Bauti</p>
   </footer>
 
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="script.js"></script>
 </body>
 </html>
