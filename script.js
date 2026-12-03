@@ -1,5 +1,16 @@
 // ===== Datos =====
 const API_URL = "https://dummyjson.com/products/category/groceries?limit=12";
+const TASA = 1200; // pesos por dólar (valor fijo de referencia, se puede cambiar)
+const TRADUCCIONES = {
+  "Apple": "Manzana", "Beef Steak": "Bife de res", "Cat Food": "Alimento para gatos",
+  "Chicken Meat": "Carne de pollo", "Cooking Oil": "Aceite de cocina", "Cucumber": "Pepino",
+  "Dog Food": "Alimento para perros", "Eggs": "Huevos", "Fish Steak": "Filete de pescado",
+  "Green Bell Pepper": "Pimiento verde", "Green Chili Pepper": "Ají verde", "Honey Jar": "Frasco de miel",
+  "Ice Cream": "Helado", "Juice": "Jugo", "Kiwi": "Kiwi", "Lemon": "Limón", "Milk": "Leche",
+  "Mulberry": "Mora", "Nescafe Coffee": "Café Nescafé", "Potatoes": "Papas",
+  "Protein Powder": "Proteína en polvo", "Red Onions": "Cebollas rojas", "Rice": "Arroz",
+  "Soft Drinks": "Gaseosas", "Strawberry": "Frutilla", "Tissue Paper": "Pañuelos de papel", "Water": "Agua"
+};
 let productos = [];
 let carrito = leerCarrito();
 
@@ -16,7 +27,7 @@ function esc(texto) {
   return String(texto).replace(/[&<>"']/g, (c) => mapa[c]);
 }
 
-const dinero = (n) => `US$ ${n.toFixed(2)}`;
+const dinero = (n) => n.toLocaleString("es-AR", { style: "currency", currency: "ARS", maximumFractionDigits: 0 });
 
 function leerCarrito() {
   try {
@@ -32,7 +43,12 @@ async function cargarProductos() {
     const res = await fetch(API_URL);
     if (!res.ok) throw new Error("Respuesta no válida");
     const data = await res.json();
-    productos = data.products;
+    // traduzco el título y paso el precio de USD a pesos
+    productos = data.products.map((p) => ({
+      ...p,
+      title: TRADUCCIONES[p.title] || p.title,
+      price: Math.round(p.price * TASA),
+    }));
     mostrarProductos();
   } catch (error) {
     listaProductos.innerHTML = "<p>No pudimos cargar los productos. Probá de nuevo más tarde.</p>";
